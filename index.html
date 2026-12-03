@@ -68,6 +68,107 @@
                 <div class="locations-list" id="locations-list" aria-live="polite"></div>
             </div>
         </section>
+
+        <section class="partner-section" id="aliados" aria-labelledby="partner-title">
+            <div class="partner-container">
+                <div class="partner-header">
+                    <h2 id="partner-title">Sé nuestro aliado</h2>
+                    <p class="partner-description">Déjanos tus datos para postularte como asesor o aliado comercial.</p>
+                </div>
+
+                <form class="partner-form" id="partner-form">
+                    <div class="form-field">
+                        <label for="partner-name">Nombre completo</label>
+                        <input
+                            type="text"
+                            id="partner-name"
+                            name="nombre"
+                            autocomplete="name"
+                        >
+                        <span class="field-error" id="partner-name-error"></span>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="partner-id">Cédula</label>
+                        <input
+                            type="text"
+                            id="partner-id"
+                            name="cedula"
+                        >
+                        <span class="field-error" id="partner-id-error"></span>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="partner-municipality">Municipio</label>
+                        <select
+                            id="partner-municipality"
+                            name="municipio"
+                            autocomplete="address-level2"
+                            required
+                            aria-describedby="partner-municipality-error"
+                        >
+                            <option value="">Selecciona tu municipio</option>
+                        </select>
+                        <span class="field-error" id="partner-municipality-error"></span>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="partner-email">Correo electrónico</label>
+                        <input
+                            type="email"
+                            id="partner-email"
+                            name="correo"
+                            autocomplete="email"
+                            required
+                            aria-describedby="partner-email-error"
+                        >
+                        <span class="field-error" id="partner-email-error"></span>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="partner-phone">Celular</label>
+                        <input
+                            type="tel"
+                            id="partner-phone"
+                            name="celular"
+                            inputmode="numeric"
+                            aria-describedby="partner-phone-error"
+                        >
+                        <span class="field-error" id="partner-phone-error"></span>
+                    </div>
+
+                    <fieldset class="form-field form-options">
+                        <legend>¿Tienes local comercial?</legend>
+                        <label for="has-store-yes">
+                            <input type="radio" id="has-store-yes" name="tiene-local" value="si" required>
+                            Sí
+                        </label>
+                        <label for="has-store-no">
+                            <input type="radio" id="has-store-no" name="tiene-local" value="no" required>
+                            No
+                        </label>
+                        <span class="field-error" id="partner-store-error"></span>
+                    </fieldset>
+
+                    <div class="form-field form-consent">
+                        <label for="partner-data-consent">
+                            <input
+                                type="checkbox"
+                                id="partner-data-consent"
+                                name="autorizacion-datos"
+                                required
+                                aria-describedby="partner-consent-error"
+                            >
+                            Autorizo el tratamiento de mis datos personales de acuerdo con la Ley 1581 de 2012.
+                        </label>
+                        <span class="field-error" id="partner-consent-error"></span>
+                    </div>
+
+                    <button class="partner-submit" type="submit">Enviar solicitud</button>
+                    <p class="form-confirmation" id="partner-form-confirmation" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
     </main>
 
     <script src="script.js"></script>
