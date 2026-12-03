@@ -1,0 +1,20 @@
+const menuToggle = document.querySelector('.menu-toggle');
+const mainNavigation = document.querySelector('.main-navigation');
+
+if (menuToggle && mainNavigation) {
+    menuToggle.addEventListener('click', () => {
+        const menuIsOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+
+        menuToggle.setAttribute('aria-expanded', String(!menuIsOpen));
+        menuToggle.setAttribute('aria-label', menuIsOpen ? 'Abrir menú' : 'Cerrar menú');
+        mainNavigation.classList.toggle('menu-open', !menuIsOpen);
+    });
+
+    mainNavigation.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+            menuToggle.setAttribute('aria-expanded', 'false');
+            menuToggle.setAttribute('aria-label', 'Abrir menú');
+            mainNavigation.classList.remove('menu-open');
+        });
+    });
+}
