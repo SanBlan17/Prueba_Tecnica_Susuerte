@@ -613,6 +613,12 @@ select:focus-visible {
     .partner-submit {
         width: 100%;
     }
+    .footer-logo {
+        display: block;
+        width: 164px;
+        max-height: 54px;
+        object-fit: contain;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -622,4 +628,6 @@ select:focus-visible {
         scroll-behavior: auto !important;
         transition-duration: 0.01ms !important;
     }
+
+
 }
