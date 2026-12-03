@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Servicios y puntos de venta de Susuerte S.A.">
+    <title>Servicios y puntos de venta | Susuerte S.A.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-container">
+            <a class="brand" href="#inicio" aria-label="Susuerte - Inicio">
+                <img src="https://susuerte.com/wp-content/uploads/2021/05/logo.png" alt="Susuerte" class="brand-logo">
+            </a>
+            <button class="menu-toggle" type="button">Menu</button>
+            <nav class="main-navigation" id="main-navigation" aria-label="Navegación principal">
+                <ul class="menu">
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#puntos-de-venta">Puntos de venta</a></li>
+                    <li><a class="menu-action" href="#aliados">Sé nuestro aliado</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="inicio">
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <h1 id="hero-title">Todo lo que necesitas, en un punto Susuerte</h1>
+                    <p class="hero-description">Juega, paga, recarga y envía dinero cerca de ti.</p>
+                    <a class="hero-button" href="#puntos-de-venta">Encuentra tu punto</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="services-section" id="servicios" aria-labelledby="services-title">
+            <div class="services-container">
+                <div class="services-header">
+                    <h2 id="services-title">Servicios</h2>
+                    <div class="services-filter">
+                        <label for="category-filter">Filtrar por categoría</label>
+                        <select id="category-filter" name="category">
+                            <option value="todos">Todas las categorías</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="services-grid" id="services-grid" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <section class="locations-section" id="puntos-de-venta" aria-labelledby="locations-title">
+            <div class="locations-container">
+                <div class="locations-header">
+                    <h2 id="locations-title">Encuentra tu punto Susuerte</h2>
+                    <p class="locations-description">Busca los puntos de venta disponibles por municipio.</p>
+                </div>
+
+                <div class="locations-filter">
+                    <label for="municipality-filter">Selecciona un municipio</label>
+                    <select id="municipality-filter" name="municipality">
+                        <option value="todos">Todos los municipios</option>
+                    </select>
+                </div>
+
+                <div class="locations-list" id="locations-list" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <section class="partner-section" id="aliados" aria-labelledby="partner-title">
+            <div class="partner-container">
+                <div class="partner-header">
+                    <h2 id="partner-title">Sé nuestro aliado</h2>
+                    <p class="partner-description">Déjanos tus datos para postularte como asesor o aliado comercial.</p>
+                </div>
+
+                <form class="partner-form" id="partner-form">
+                    <div class="form-field">
+                        <label for="partner-name">Nombre completo</label>
+                        <input
+                            type="text"
+                            id="partner-name"
+                            name="nombre"
+                            autocomplete="name"
+                            required
+                            aria-describedby="partner-name-error"
+                        >
+                        <span class="field-error" id="partner-name-error"></span>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="partner-id">Cédula</label>
+                        <input
+                            type="text"
+                            id="partner-id"
+                            name="cedula"
+                            inputmode="numeric"
+                            pattern="[0-9]{6,10}"
+                            minlength="6"
+                            maxlength="10"
+                            required
+                            aria-describedby="partner-id-error"
+                        >
+                        <span class="field-error" id="partner-id-error"></span>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="partner-municipality">Municipio</label>
+                        <select
+                            id="partner-municipality"
+                            name="municipio"
+                            autocomplete="address-level2"
+                            required
+                            aria-describedby="partner-municipality-error"
+                        >
+                            <option value="">Selecciona tu municipio</option>
+                        </select>
+                        <span class="field-error" id="partner-municipality-error"></span>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="partner-email">Correo electrónico</label>
+                        <input
+                            type="email"
+                            id="partner-email"
+                            name="correo"
+                            autocomplete="email"
+                            required
+                            aria-describedby="partner-email-error"
+                        >
+                        <span class="field-error" id="partner-email-error"></span>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="partner-phone">Celular</label>
+                        <input
+                            type="tel"
+                            id="partner-phone"
+                            name="celular"
+                            inputmode="numeric"
+                            pattern="3[0-9]{9}"
+                            minlength="10"
+                            maxlength="10"
+                            required
+                            aria-describedby="partner-phone-error"
+                        >
+                        <span class="field-error" id="partner-phone-error"></span>
+                    </div>
+
+                    <fieldset class="form-field form-options">
+                        <legend>¿Tienes local comercial?</legend>
+                        <label for="has-store-yes">
+                            <input type="radio" id="has-store-yes" name="tiene-local" value="si" required>
+                            Sí
+                        </label>
+                        <label for="has-store-no">
+                            <input type="radio" id="has-store-no" name="tiene-local" value="no" required>
+                            No
+                        </label>
+                        <span class="field-error" id="partner-store-error"></span>
+                    </fieldset>
+
+                    <div class="form-field form-consent">
+                        <label for="partner-data-consent">
+                            <input
+                                type="checkbox"
+                                id="partner-data-consent"
+                                name="autorizacion-datos"
+                                required
+                                aria-describedby="partner-consent-error"
+                            >
+                            Autorizo el tratamiento de mis datos personales de acuerdo con la Ley 1581 de 2012.
+                        </label>
+                        <span class="field-error" id="partner-consent-error"></span>
+                    </div>
+
+                    <button class="partner-submit" type="submit">Enviar solicitud</button>
+                    <p class="form-confirmation" id="partner-form-confirmation" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer" id="pie-de-pagina">
+        <div class="footer-container">
+            <img src="https://susuerte.com/wp-content/uploads/2021/05/logo.png" alt="Susuerte" class="footer-logo">
+            <nav class="social-links" aria-label="Redes sociales">
+                <ul class="social-list">
+                    <li><a href="#" aria-label="Facebook de Susuerte">Facebook</a></li>
+                    <li><a href="#" aria-label="Instagram de Susuerte">Instagram</a></li>
+                    <li><a href="#" aria-label="YouTube de Susuerte">YouTube</a></li>
+                </ul>
+            </nav>
+
+            <p class="responsible-play-notice">
+                Juega con responsabilidad. Prohibida la venta a menores de 18 años.
+            </p>
+            <p class="copyright">© 2026 Susuerte S.A.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
