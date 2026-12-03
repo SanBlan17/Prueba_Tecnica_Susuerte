@@ -14,7 +14,7 @@
     <header class="site-header">
         <div class="header-container">
             <a class="brand" href="#inicio" aria-label="Susuerte - Inicio">
-                <img src="" alt="Susuerte" class="brand-logo">
+                <img src="https://susuerte.com/wp-content/uploads/2021/05/logo.png" alt="Susuerte" class="brand-logo">
             </a>
             <button class="menu-toggle" type="button">Menu</button>
             <nav class="main-navigation" id="main-navigation" aria-label="Navegación principal">
@@ -87,6 +87,8 @@
                             id="partner-name"
                             name="nombre"
                             autocomplete="name"
+                            required
+                            aria-describedby="partner-name-error"
                         >
                         <span class="field-error" id="partner-name-error"></span>
                     </div>
@@ -97,6 +99,12 @@
                             type="text"
                             id="partner-id"
                             name="cedula"
+                            inputmode="numeric"
+                            pattern="[0-9]{6,10}"
+                            minlength="6"
+                            maxlength="10"
+                            required
+                            aria-describedby="partner-id-error"
                         >
                         <span class="field-error" id="partner-id-error"></span>
                     </div>
@@ -135,6 +143,10 @@
                             id="partner-phone"
                             name="celular"
                             inputmode="numeric"
+                            pattern="3[0-9]{9}"
+                            minlength="10"
+                            maxlength="10"
+                            required
                             aria-describedby="partner-phone-error"
                         >
                         <span class="field-error" id="partner-phone-error"></span>
